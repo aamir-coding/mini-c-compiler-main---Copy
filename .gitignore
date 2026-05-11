@@ -1,0 +1,26 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Editor settings
+.vscode/
+.idea/
+
+# Generated compiler outputs
+*_output.txt
+*_report.html
+
+# Misc
+.DS_Store
+Thumbs.db

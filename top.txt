@@ -1,0 +1,194 @@
+Mini-C Compiler Output
+Source: test_program.mc
+
+============================================================
+TOKENS
+============================================================
+#     Type            Value                     Line
+------------------------------------------------------------
+0     INT             'int'                     1
+1     IDENT           'a'                       1
+2     SEMICOLON       ';'                       1
+3     INT             'int'                     2
+4     IDENT           'b'                       2
+5     ASSIGN          '='                       2
+6     INT_LIT         '10'                      2
+7     SEMICOLON       ';'                       2
+8     FLOAT           'float'                   3
+9     IDENT           'pi'                      3
+10    ASSIGN          '='                       3
+11    FLOAT_LIT       '3.14'                    3
+12    SEMICOLON       ';'                       3
+13    INT             'int'                     4
+14    IDENT           'scores'                  4
+15    LBRACKET        '['                       4
+16    INT_LIT         '5'                       4
+17    RBRACKET        ']'                       4
+18    SEMICOLON       ';'                       4
+19    IDENT           'a'                       6
+20    ASSIGN          '='                       6
+21    IDENT           'b'                       6
+22    PLUS            '+'                       6
+23    INT_LIT         '3'                       6
+24    SEMICOLON       ';'                       6
+25    IDENT           'scores'                  7
+26    LBRACKET        '['                       7
+27    INT_LIT         '0'                       7
+28    RBRACKET        ']'                       7
+29    ASSIGN          '='                       7
+30    INT_LIT         '100'                     7
+31    SEMICOLON       ';'                       7
+32    IDENT           'scores'                  8
+33    LBRACKET        '['                       8
+34    INT_LIT         '1'                       8
+35    RBRACKET        ']'                       8
+36    ASSIGN          '='                       8
+37    INT_LIT         '85'                      8
+38    SEMICOLON       ';'                       8
+39    IF              'if'                      10
+40    LPAREN          '('                       10
+41    IDENT           'a'                       10
+42    GT              '>'                       10
+43    INT_LIT         '10'                      10
+44    RPAREN          ')'                       10
+45    LBRACE          '{'                       10
+46    INT             'int'                     11
+47    IDENT           'temp'                    11
+48    SEMICOLON       ';'                       11
+49    IDENT           'temp'                    12
+50    ASSIGN          '='                       12
+51    IDENT           'a'                       12
+52    STAR            '*'                       12
+53    IDENT           'b'                       12
+54    SEMICOLON       ';'                       12
+55    PRINT           'print'                   13
+56    LPAREN          '('                       13
+57    IDENT           'temp'                    13
+58    RPAREN          ')'                       13
+59    SEMICOLON       ';'                       13
+60    RBRACE          '}'                       14
+61    ELSE            'else'                    14
+62    LBRACE          '{'                       14
+63    PRINT           'print'                   15
+64    LPAREN          '('                       15
+65    IDENT           'a'                       15
+66    RPAREN          ')'                       15
+67    SEMICOLON       ';'                       15
+68    RBRACE          '}'                       16
+69    INT             'int'                     18
+70    IDENT           'i'                       18
+71    ASSIGN          '='                       18
+72    INT_LIT         '0'                       18
+73    SEMICOLON       ';'                       18
+74    WHILE           'while'                   19
+75    LPAREN          '('                       19
+76    IDENT           'i'                       19
+77    LT              '<'                       19
+78    INT_LIT         '5'                       19
+79    RPAREN          ')'                       19
+80    LBRACE          '{'                       19
+81    IDENT           'scores'                  20
+82    LBRACKET        '['                       20
+83    IDENT           'i'                       20
+84    RBRACKET        ']'                       20
+85    ASSIGN          '='                       20
+86    IDENT           'i'                       20
+87    STAR            '*'                       20
+88    INT_LIT         '10'                      20
+89    SEMICOLON       ';'                       20
+90    IDENT           'i'                       21
+91    ASSIGN          '='                       21
+92    IDENT           'i'                       21
+93    PLUS            '+'                       21
+94    INT_LIT         '1'                       21
+95    SEMICOLON       ';'                       21
+96    RBRACE          '}'                       22
+97    FOR             'for'                     24
+98    LPAREN          '('                       24
+99    INT             'int'                     24
+100   IDENT           'j'                       24
+101   ASSIGN          '='                       24
+102   INT_LIT         '0'                       24
+103   SEMICOLON       ';'                       24
+104   IDENT           'j'                       24
+105   LT              '<'                       24
+106   INT_LIT         '3'                       24
+107   SEMICOLON       ';'                       24
+108   IDENT           'j'                       24
+109   ASSIGN          '='                       24
+110   IDENT           'j'                       24
+111   PLUS            '+'                       24
+112   INT_LIT         '1'                       24
+113   RPAREN          ')'                       24
+114   LBRACE          '{'                       24
+115   PRINT           'print'                   25
+116   LPAREN          '('                       25
+117   IDENT           'scores'                  25
+118   LBRACKET        '['                       25
+119   IDENT           'j'                       25
+120   RBRACKET        ']'                       25
+121   RPAREN          ')'                       25
+122   SEMICOLON       ';'                       25
+123   RBRACE          '}'                       26
+124   PRINT           'print'                   28
+125   LPAREN          '('                       28
+126   STRING_LIT      '"Compilation Complete"'  28
+127   RPAREN          ')'                       28
+128   SEMICOLON       ';'                       28
+============================================================
+
+========================================================================
+SYMBOL TABLE
+========================================================================
+#    Name            Type     Kind       Scope      Size
+------------------------------------------------------------------------
+1    a               int      variable   global     -
+2    b               int      variable   global     -
+3    pi              float    variable   global     -
+4    scores          int      array      global     5
+5    temp            int      variable   local      -
+6    i               int      variable   global     -
+7    j               int      variable   local      -
+========================================================================
+
+========================================================================
+INTERMEDIATE REPRESENTATION — Three-Address Code (Quadruples)
+========================================================================
+#     Op           Arg1               Arg2         Result
+------------------------------------------------------------------------
+0     =            10                 -            b
+1     =            3.14               -            pi
+2     alloc_array  int                5            scores
+3     +            b                  3            t0
+4     =            t0                 -            a
+5     []=          100                0            scores
+6     []=          85                 1            scores
+7     >            a                  10           t1
+8     if_false     t1                 -            14
+9     *            a                  b            t2
+10    =            t2                 -            temp
+11    param        temp               -            -
+12    call         printf             1            -
+13    goto         -                  -            16
+14    param        a                  -            -
+15    call         printf             1            -
+16    =            0                  -            i
+17    <            i                  5            t3
+18    if_false     t3                 -            24
+19    *            i                  10           t4
+20    []=          t4                 i            scores
+21    +            i                  1            t5
+22    =            t5                 -            i
+23    goto         -                  -            17
+24    =            0                  -            j
+25    <            j                  3            t6
+26    if_false     t6                 -            33
+27    []           scores             j            t7
+28    param        t7                 -            -
+29    call         printf             1            -
+30    +            j                  1            t8
+31    =            t8                 -            j
+32    goto         -                  -            25
+33    param        "Compilation Complete" -            -
+34    call         printf             1            -
+========================================================================
